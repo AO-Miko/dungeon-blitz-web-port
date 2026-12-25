@@ -1,0 +1,48 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  no-game-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Reject game files, account data and secrets
+        run: |
+          bad=$(git ls-files | grep -iE '\.(swf|swz|ttf|otf)$|(^|/)Accounts\.json$|(^|/)data/saves/|(^|/)\.env$|^decompiled/|^game/src/client/|^port/(gen|\.artcache)/' || true)
+          if [ -n "$bad" ]; then echo "These files must not be committed:"; echo "$bad"; exit 1; fi
+
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: game/src/server
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit -p tsconfig.json
+      - name: Tests that need no game files
+        run: |
+          fail=0
+          for f in test/*.ts; do
+            case "$f" in test/skill_rank_curves_regression.ts) continue ;; esac
+            echo "::group::$f"; timeout 120 node -r ts-node/register/transpile-only "$f" || fail=1; echo "::endgroup::"
+          done
+          exit $fail
+
+  port:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Syntax check
+        run: |
+          for f in port/convert/*.js port/web/*.js port/spike/*.js port/tools/*.js port/test/*.js; do node --check "$f"; done
