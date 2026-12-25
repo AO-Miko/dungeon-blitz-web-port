@@ -558,10 +558,26 @@ class LocalDiscordBridge {
         return url.toString();
     }
 
+    // An address sent to us at run time only chooses a port and a query. The host is this machine and the path is one of
+    // ours, so a request cannot point the bridge anywhere else.
     private normalizeUrl(value: unknown): string {
-        const url = normalizeHttpUrl(value, { loopbackOnly: true });
-        // URLs sent to us at run time may only name the game server's presence endpoints.
-        return url && new URL(url).pathname.startsWith('/api/presence/') ? url : '';
+        const sent = normalizeHttpUrl(value, { loopbackOnly: true });
+        if (!sent) {
+            return '';
+        }
+
+        const parsed = new URL(sent);
+        const pathname = ['/api/presence/discord-target', '/api/presence/discord-join']
+            .find((allowed) => allowed === parsed.pathname);
+        if (!pathname) {
+            return '';
+        }
+
+        const scheme = parsed.protocol === 'https:' ? 'https' : 'http';
+        const port = Number(parsed.port || (scheme === 'https' ? 443 : 80));
+        const url = new URL(`${scheme}://127.0.0.1:${port}${pathname}`);
+        url.search = parsed.search;
+        return url.toString();
     }
 
     private async subscribeToDiscordEvents(): Promise<void> {
