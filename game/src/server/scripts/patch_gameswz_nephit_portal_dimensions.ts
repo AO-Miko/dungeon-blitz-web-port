@@ -37,7 +37,7 @@ function parseArgs(argv: string[]): { verify: boolean; swzPaths: string[] } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  ts-node src/server/scripts/patch_gameswz_nephit_portal_dimensions.ts [--verify] [--swz-path <path>...]",
+        "  tsx src/server/scripts/patch_gameswz_nephit_portal_dimensions.ts [--verify] [--swz-path <path>...]",
         "",
         "Gives Nephit's spirit portals real bounds so their summons appear at the urn.",
       ].join("\n"));

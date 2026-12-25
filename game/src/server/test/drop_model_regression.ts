@@ -1,4 +1,4 @@
-// Run: node -r ts-node/register/transpile-only test/drop_model_regression.ts   (from src/server)
+// Run: node -r tsx/cjs test/drop_model_regression.ts   (from src/server)
 import { strict as assert } from 'assert';
 import {
     DROP_CONFIG, DropStreaks, IDOL_CONFIG, goldRankMultiplier, idolReward, applyFind, dyeRarityWeights, gearDropChance, gearTierWeights, materialDropChance,

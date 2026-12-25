@@ -15,3 +15,6 @@ tools/ffdec/
 tools/java/
 
 decompiled.zip
+
+# Local backups of accounts and characters
+backups/

@@ -54,7 +54,7 @@ function parseArgs(argv: string[]): Args {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  npx ts-node src/server/scripts/patch-dungeonblitz-entity-hostile-hp-reports.ts [--verify] [--swf <path>]",
+        "  npx tsx src/server/scripts/patch-dungeonblitz-entity-hostile-hp-reports.ts [--verify] [--swf <path>]",
         "",
         "Patches Entity.TakeDamage so local hostile HP loss is reported to the server with PKTTYPE_CHAR_REGEN.",
       ].join("\n"));

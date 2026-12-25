@@ -28,7 +28,6 @@ Workflows from first-time contributors wait for the maintainer to start them.
 
 ## Never commit
 
-Game files (`.swf`, `.swz`, extracted art, sound or fonts, decompiled source), account or save data, tokens or `.env`
-files. A check fails any pull request that adds them.
+Account or save data, tokens or `.env` files. A check fails any pull request that adds them.
 
 Contributions are accepted under the repository's MIT licence.

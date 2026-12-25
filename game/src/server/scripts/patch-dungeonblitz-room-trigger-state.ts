@@ -54,7 +54,7 @@ function parseArgs(argv: string[]): Args {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  ts-node src/server/scripts/patch-dungeonblitz-room-trigger-state.ts [--verify] [--swf <path>] [--output <path>]",
+        "  tsx src/server/scripts/patch-dungeonblitz-room-trigger-state.ts [--verify] [--swf <path>] [--output <path>]",
         "",
         "Allows Room.method_1147 to consume remote room state commands of the form roomId^Trigger^triggerName.",
       ].join("\n"));

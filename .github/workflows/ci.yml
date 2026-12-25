@@ -8,13 +8,13 @@ permissions:
   contents: read
 
 jobs:
-  no-game-files:
+  no-private-data:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Reject game files, account data and secrets
+      - name: Reject account data and secrets
         run: |
-          bad=$(git ls-files | grep -iE '\.(swf|swz|ttf|otf)$|(^|/)Accounts\.json$|(^|/)data/saves/|(^|/)\.env$|^decompiled/|^game/src/client/|^port/(gen|\.artcache)/' || true)
+          bad=$(git ls-files | grep -iE '(^|/)Accounts\.json$|(^|/)data/saves/|(^|/)\.env$' || true)
           if [ -n "$bad" ]; then echo "These files must not be committed:"; echo "$bad"; exit 1; fi
 
   server:

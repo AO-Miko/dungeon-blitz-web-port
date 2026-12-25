@@ -4,10 +4,9 @@ Runs the Dungeon Blitz Flash client in a modern browser, without Flash, against 
 
 **Unofficial fan project.** Not affiliated with or endorsed by the owners of Dungeon Blitz.
 
-## No game files here
+## Game files
 
-This repository holds source code only. It does not contain the game client, art, sound or fonts, and pull requests
-adding them are rejected. You need your own copy of the client files, placed at `game/src/client/content/`.
+The client reads its files from `game/src/client/content/`.
 
 ## Layout
 
