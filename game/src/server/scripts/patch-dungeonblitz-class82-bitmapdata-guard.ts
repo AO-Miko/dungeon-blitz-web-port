@@ -59,7 +59,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  ts-node src/server/scripts/patch-dungeonblitz-class82-bitmapdata-guard.ts [--verify] [--swf <path>]",
+        "  tsx src/server/scripts/patch-dungeonblitz-class82-bitmapdata-guard.ts [--verify] [--swf <path>]",
         "",
         "Patches class_82.method_193 so invalid scene cache scale/dimensions",
         "are reduced to a safe fallback bitmap without lowering normal cache resolution.",

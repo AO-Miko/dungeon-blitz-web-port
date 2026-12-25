@@ -40,7 +40,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  ts-node src/server/scripts/patch-dungeonblitz-charm-remover-duration.ts [--verify] [--swf <path>]",
+        "  tsx src/server/scripts/patch-dungeonblitz-charm-remover-duration.ts [--verify] [--swf <path>]",
         "",
         "Patches DungeonBlitz.swf so the Charm Remover special forge duration uses 12 hours.",
       ].join("\n"));

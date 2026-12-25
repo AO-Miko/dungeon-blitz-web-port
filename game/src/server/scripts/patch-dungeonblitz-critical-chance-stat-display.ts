@@ -48,7 +48,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  ts-node src/server/scripts/patch-dungeonblitz-critical-chance-stat-display.ts [--verify] [--swf <path>]",
+        "  tsx src/server/scripts/patch-dungeonblitz-critical-chance-stat-display.ts [--verify] [--swf <path>]",
         "",
         "Patches DungeonBlitz.swf ScreenArmory so the Critical Chance stat page",
         "formats gear/charm proc chance as +16.5% instead of rounded +17%.",

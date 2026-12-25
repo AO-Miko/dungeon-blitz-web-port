@@ -38,7 +38,7 @@ function parseArgs(argv: string[]): { verify: boolean; swzPaths: string[] } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  ts-node src/server/scripts/patch_gameswz_royal_intervention_orbs.ts [--verify] [--swz-path <path>...]",
+        "  tsx src/server/scripts/patch_gameswz_royal_intervention_orbs.ts [--verify] [--swz-path <path>...]",
         "",
         "Makes the Royal Intervention boss summon fast homing FireBombs instead of slow bombs.",
       ].join("\n"));
