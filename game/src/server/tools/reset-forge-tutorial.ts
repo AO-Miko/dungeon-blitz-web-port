@@ -6,7 +6,7 @@
  *
  * Usage (run from src/server, server should be stopped while you use this):
  *
- *   npx ts-node tools/reset-forge-tutorial.ts <characterName> [options]
+ *   npx tsx tools/reset-forge-tutorial.ts <characterName> [options]
  *
  * Options:
  *   --show                 Just print the current eligibility-relevant state,
@@ -94,7 +94,7 @@ function findSaveFiles(savesDir: string): string[] {
 function main(): void {
     const args = parseArgs(process.argv.slice(2));
     if (!args.characterName) {
-        console.log('Usage: npx ts-node tools/reset-forge-tutorial.ts <characterName> [options]');
+        console.log('Usage: npx tsx tools/reset-forge-tutorial.ts <characterName> [options]');
         console.log('Run with no character name for full option list (see file header comment).');
         process.exit(1);
     }

@@ -33,7 +33,7 @@ jobs:
           fail=0
           for f in test/*.ts; do
             case "$f" in test/skill_rank_curves_regression.ts) continue ;; esac
-            echo "::group::$f"; timeout 120 node -r ts-node/register/transpile-only "$f" || fail=1; echo "::endgroup::"
+            echo "::group::$f"; timeout 120 node -r tsx/cjs "$f" || fail=1; echo "::endgroup::"
           done
           exit $fail
 

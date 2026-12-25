@@ -1,5 +1,5 @@
 // The converted classes must load, and speak the same wire format as the server.
-// usage: node -r ../game/src/server/node_modules/ts-node/register/transpile-only test/convert.test.js
+// usage: node -r ../game/src/server/node_modules/tsx/dist/cjs/index.cjs test/convert.test.js
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const { createRuntime } = require('../convert/runtime');
 const { ByteArray } = require('../convert/bytearray');
