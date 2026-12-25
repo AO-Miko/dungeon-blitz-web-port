@@ -25,6 +25,7 @@ export interface PendingLootDrop {
     tier?: number;
     material?: number;
     dye?: number;
+    idols?: number;
     __lootDropMetadata?: {
         lootdropId: number;
         lootDropNonce: string;

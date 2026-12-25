@@ -47,6 +47,7 @@ interface LootReward {
     tier?: number;
     material?: number;
     dye?: number;
+    idols?: number;
     __lootDropMetadata?: LootDropServerMetadata;
 }
 
@@ -119,6 +120,9 @@ export class RewardHandler {
         MummyTombDungeonHard: 'Mummy'
     };
 
+    // Must match web/idol-loot.js in the browser client.
+    private static readonly IDOL_LOOT_ID = 60000;
+
     private static buildLootdrop(
         lootId: number,
         x: number,
@@ -159,6 +163,11 @@ export class RewardHandler {
         }
         bb.writeMethod15(false);
 
+        if (reward.idols && reward.idols > 0) {
+            bb.writeMethod15(true);
+            bb.writeMethod4(RewardHandler.IDOL_LOOT_ID + reward.idols);
+            return bb.toBuffer();
+        }
         bb.writeMethod15(false);
         bb.writeMethod4(reward.dye ?? 0);
         return bb.toBuffer();
@@ -431,6 +440,7 @@ export class RewardHandler {
         if (reward.gear && reward.gear > 0) return 'gear';
         if (reward.material && reward.material > 0) return 'material';
         if (reward.dye && reward.dye > 0) return 'dye';
+        if (reward.idols && reward.idols > 0) return 'idols';
         return 'unknown';
     }
 
@@ -440,6 +450,7 @@ export class RewardHandler {
         if (reward.gear && reward.gear > 0) return reward.gear;
         if (reward.material && reward.material > 0) return reward.material;
         if (reward.dye && reward.dye > 0) return reward.dye;
+        if (reward.idols && reward.idols > 0) return reward.idols;
         return 0;
     }
 
@@ -929,17 +940,14 @@ export class RewardHandler {
         return result;
     }
 
-    // Pushes the new idol balance to the client (the same packet the shop uses) and says what was found.
-    private static sendMammothIdolBalance(client: Client, gained: number): void {
+    // Pushes the new idol balance to the client (the same packet the shop uses).
+    private static sendMammothIdolBalance(client: Client): void {
         const update = new BitBuffer(false);
         update.writeMethod4(Number(client.character?.mammothIdols ?? 0));
         update.writeMethod4(0);
         update.writeMethod11(client.character?.showHigher ? 1 : 0, 1);
         client.sendBitBuffer(0xA1, update);
 
-        const status = new BitBuffer(false);
-        status.writeMethod13(`You found ${gained} Mammoth Idol${gained === 1 ? '' : 's'}!`);
-        client.sendBitBuffer(0x44, status);
     }
 
     private static persistCharacter(client: Client, reason: string): void {
@@ -1118,9 +1126,8 @@ export class RewardHandler {
 
         const idols = Math.max(0, Math.round(Number(resolved.idols ?? 0)));
         if (idols > 0 && client.character) {
-            client.character.mammothIdols = Math.max(0, Number(client.character.mammothIdols ?? 0)) + idols;
-            RewardHandler.sendMammothIdolBalance(client, idols);
-            RewardHandler.persistCharacter(client, 'idol reward');
+            RewardHandler.spawnLoot(client, dropPosition.x, dropPosition.y, { idols },
+                Math.floor(Math.random() * 41) - 20, Math.floor(Math.random() * 21) - 10, context);
         }
 
         if (shouldSave) {
@@ -1428,6 +1435,12 @@ export class RewardHandler {
                 RewardHandler.sendGearReward(client, reward.gear, reward.tier ?? 0);
                 shouldSave = true;
             }
+        }
+
+        if (reward.idols && reward.idols > 0) {
+            client.character.mammothIdols = Math.max(0, Number(client.character.mammothIdols ?? 0)) + reward.idols;
+            RewardHandler.sendMammothIdolBalance(client);
+            shouldSave = true;
         }
 
         if (reward.health && reward.health > 0) {

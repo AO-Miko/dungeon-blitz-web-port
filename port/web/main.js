@@ -440,6 +440,8 @@ try {
   world.install($, stage);
   world.installMenu($);
   require('./map-teleport').install($);
+  require('./timers').install($);
+  require('./idol-loot').install($);
   window.__fps = world.frameRate;
   // A browser can drop the GPU context under memory pressure; the game does not redraw after it comes back
   // (a black screen), so start over rather than leave a dead page.
