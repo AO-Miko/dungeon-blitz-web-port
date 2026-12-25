@@ -48,7 +48,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  tsx src/server/scripts/patch-dungeonblitz-respec-forge-duration.ts [--verify] [--swf <path>]",
+        "  ts-node src/server/scripts/patch-dungeonblitz-respec-forge-duration.ts [--verify] [--swf <path>]",
         "",
         "Patches DungeonBlitz.swf so the first local Respec Stone forge uses 3 minutes,",
         "while active/extended Respec Stone duration paths use 24 hours.",

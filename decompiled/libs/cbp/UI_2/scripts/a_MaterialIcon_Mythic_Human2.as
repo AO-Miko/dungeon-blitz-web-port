@@ -1,0 +1,15 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol854")]
+   public dynamic class a_MaterialIcon_Mythic_Human2 extends MovieClip
+   {
+      
+      public function a_MaterialIcon_Mythic_Human2()
+      {
+         super();
+      }
+   }
+}
+

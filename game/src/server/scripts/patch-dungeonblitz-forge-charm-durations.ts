@@ -42,7 +42,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  tsx src/server/scripts/patch-dungeonblitz-forge-charm-durations.ts [--verify] [--swf <path>]",
+        "  ts-node src/server/scripts/patch-dungeonblitz-forge-charm-durations.ts [--verify] [--swf <path>]",
         "",
         "Patches DungeonBlitz.swf normal charm forge durations to the modern",
         "5min, 15min, 30min, 1h, 2h, 4h, 6h, 8h, 12h, 24h schedule.",

@@ -36,7 +36,7 @@ function parseArgs(argv: string[]): { swzPaths: string[]; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  tsx src/server/scripts/patch_gameswz_valhaven_demon_reaper_shot.ts [--verify] [--swz-path <path>...]",
+        "  ts-node src/server/scripts/patch_gameswz_valhaven_demon_reaper_shot.ts [--verify] [--swz-path <path>...]",
         "",
         "Makes Valhaven Demon Reapers use the single-shot Brute projectile in EntTypes.",
       ].join("\n"));

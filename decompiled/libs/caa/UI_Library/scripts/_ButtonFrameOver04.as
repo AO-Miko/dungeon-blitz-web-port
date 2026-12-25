@@ -1,0 +1,15 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol1413")]
+   public dynamic class _ButtonFrameOver04 extends MovieClip
+   {
+      
+      public function _ButtonFrameOver04()
+      {
+         super();
+      }
+   }
+}
+

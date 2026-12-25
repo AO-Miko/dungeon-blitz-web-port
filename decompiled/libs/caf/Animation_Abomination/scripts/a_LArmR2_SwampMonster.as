@@ -1,0 +1,23 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol270")]
+   public dynamic class a_LArmR2_SwampMonster extends MovieClip
+   {
+      
+      public var a:Array;
+      
+      public function a_LArmR2_SwampMonster()
+      {
+         super();
+         addFrameScript(0,this.frame1);
+      }
+      
+      internal function frame1() : *
+      {
+         this.a = [5388312,6965536,9005109];
+      }
+   }
+}
+

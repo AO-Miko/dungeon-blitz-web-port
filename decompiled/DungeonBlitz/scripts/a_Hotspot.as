@@ -1,0 +1,25 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   public class a_Hotspot extends MovieClip
+   {
+      
+      public var characterName:String = null;
+      
+      public var displayName:String = null;
+      
+      public var sayOnInteract:String = null;
+      
+      public function a_Hotspot()
+      {
+         var _loc1_:Boolean = true;
+         var _loc2_:Boolean = false;
+         if(!_loc2_)
+         {
+            super();
+         }
+      }
+   }
+}
+

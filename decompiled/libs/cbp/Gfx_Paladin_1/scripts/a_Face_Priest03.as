@@ -1,0 +1,23 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol1585")]
+   public dynamic class a_Face_Priest03 extends MovieClip
+   {
+      
+      public var a:Array;
+      
+      public function a_Face_Priest03()
+      {
+         super();
+         addFrameScript(0,this.frame1);
+      }
+      
+      internal function frame1() : *
+      {
+         this.a = [15915481,11772064,15790240,11534336,6291456,10263708,16777215,16579836,11109711,13083501,2499106];
+      }
+   }
+}
+

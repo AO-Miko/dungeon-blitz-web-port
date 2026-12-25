@@ -1,5 +1,5 @@
 // Writes the gear drop table the client's collection tooltip uses to show "Cavalry Saber (1.2%)".
-// Run (from src/server): node -r tsx/cjs tools/exportGearDropChances.ts <output.json>
+// Run (from src/server): node -r ts-node/register/transpile-only tools/exportGearDropChances.ts <output.json>
 //
 // For every piece of gear, where it drops (a boss, or a realm's lieutenants), the other pieces that share its pool, and the
 // chance per kill that the source rolls gear of each tier. The client divides by how many pool pieces the player still lacks

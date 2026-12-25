@@ -1,0 +1,13 @@
+package
+{
+   [Embed(source="/_assets/assets.swf", symbol="symbol617")]
+   public dynamic class ac_PhantomKnightMarker extends a_Cue
+   {
+      
+      public function ac_PhantomKnightMarker()
+      {
+         super();
+      }
+   }
+}
+

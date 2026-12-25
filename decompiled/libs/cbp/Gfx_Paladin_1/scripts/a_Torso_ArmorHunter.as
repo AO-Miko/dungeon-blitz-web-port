@@ -1,0 +1,23 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol3734")]
+   public dynamic class a_Torso_ArmorHunter extends MovieClip
+   {
+      
+      public var a:Array;
+      
+      public function a_Torso_ArmorHunter()
+      {
+         super();
+         addFrameScript(0,this.frame1);
+      }
+      
+      internal function frame1() : *
+      {
+         this.a = [8438000,5267552,3162176,11534336,16751001,6291456,13693168,28896,16777215,11454672];
+      }
+   }
+}
+

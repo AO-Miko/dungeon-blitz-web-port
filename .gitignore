@@ -1,16 +1,6 @@
 node_modules/
 dist/
 
-# Original game files and anything made from them. These never belong in the repository.
-*.swf
-*.swz
-*.ttf
-*.otf
-game/src/client/
-port/gen/
-port/.artcache/
-decompiled/
-
 # Accounts, characters, secrets
 Accounts.json
 game/src/server/data/saves/

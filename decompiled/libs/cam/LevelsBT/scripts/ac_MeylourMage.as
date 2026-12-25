@@ -1,0 +1,13 @@
+package
+{
+   [Embed(source="/_assets/assets.swf", symbol="symbol668")]
+   public dynamic class ac_MeylourMage extends a_Cue
+   {
+      
+      public function ac_MeylourMage()
+      {
+         super();
+      }
+   }
+}
+

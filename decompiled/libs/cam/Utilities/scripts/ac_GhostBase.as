@@ -1,0 +1,13 @@
+package
+{
+   [Embed(source="/_assets/assets.swf", symbol="symbol1701")]
+   public dynamic class ac_GhostBase extends a_Cue
+   {
+      
+      public function ac_GhostBase()
+      {
+         super();
+      }
+   }
+}
+

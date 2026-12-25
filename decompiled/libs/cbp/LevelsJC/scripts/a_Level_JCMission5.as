@@ -1,0 +1,21 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol1755")]
+   public dynamic class a_Level_JCMission5 extends MovieClip
+   {
+      
+      public var am_Parallax_4_3$am_Moment_Normal:MovieClip;
+      
+      public var am_Parallax_3_0$am_Moment2_Normal:MovieClip;
+      
+      public var am_Parallax_3_0$am_Moment_Hard:MovieClip;
+      
+      public function a_Level_JCMission5()
+      {
+         super();
+      }
+   }
+}
+

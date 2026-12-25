@@ -43,7 +43,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  tsx src/server/scripts/patch-dungeonblitz-dungeon-quest-helper.ts [--verify] [--swf <path>]",
+        "  ts-node src/server/scripts/patch-dungeonblitz-dungeon-quest-helper.ts [--verify] [--swf <path>]",
         "",
         "Patches Game.SelectMissionToTrack so instanced dungeon levels clear only the",
         "visual quest-helper tracking slot. Mission state/progress stays untouched.",

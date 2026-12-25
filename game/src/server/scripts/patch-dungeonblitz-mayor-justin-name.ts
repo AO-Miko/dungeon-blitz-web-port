@@ -44,7 +44,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  tsx src/server/scripts/patch-dungeonblitz-mayor-justin-name.ts [--verify] [--swf <path>]",
+        "  ts-node src/server/scripts/patch-dungeonblitz-mayor-justin-name.ts [--verify] [--swf <path>]",
         "",
         "Patches DungeonBlitz.swf client-side Mayor Ristas name and tutorial skit text to Mayor Justin.",
       ].join("\n"));

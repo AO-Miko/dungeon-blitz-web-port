@@ -1,0 +1,23 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol183")]
+   public dynamic class a_NogginMad_Mummy extends MovieClip
+   {
+      
+      public var a:Array;
+      
+      public function a_NogginMad_Mummy()
+      {
+         super();
+         addFrameScript(0,this.frame1);
+      }
+      
+      internal function frame1() : *
+      {
+         this.a = [8952140,5989938,16711680,13421772,2632499,6054515,6710886,12562328,9207920,10066329,10526880,13092807,16250871,16777215];
+      }
+   }
+}
+

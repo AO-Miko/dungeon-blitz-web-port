@@ -36,7 +36,7 @@ function parseArgs(argv: string[]): { swzPaths: string[]; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  tsx src/server/scripts/patch_gameswz_odem_mindless_prereq.ts [--verify] [--swz-path <path>...]",
+        "  ts-node src/server/scripts/patch_gameswz_odem_mindless_prereq.ts [--verify] [--swz-path <path>...]",
         "",
         "Ensures Odem's Mindless Queen missions require the Vizier dungeon first.",
       ].join("\n"));

@@ -1,0 +1,15 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol1966")]
+   public dynamic class ImageCHScout extends MovieClip
+   {
+      
+      public function ImageCHScout()
+      {
+         super();
+      }
+   }
+}
+
