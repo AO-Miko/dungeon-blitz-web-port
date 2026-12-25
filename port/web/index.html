@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Client port</title>
+<script>
+if (location.search.includes('vector')) window.__vectorShapes = true;
+// Short error log, readable as window.__log.
+window.__log = [];
+const note = (s) => { if (window.__log.length < 40 && !window.__log.includes(s)) window.__log.push(s); };
+const brief = (a) => String(a && a.stack ? a.stack : a).split("\n").slice(0, 4).join(" | ").replace(/https?:\/\/[^/]+\/dist\/bundle\.js/g, "b").slice(0, 320);
+addEventListener("error", (e) => note(brief(e.error || e.message)));
+addEventListener("unhandledrejection", (e) => note(brief(e.reason)));
+const real = console.error.bind(console); console.error = (...a) => { note(a.map(brief).join(" ")); real(...a); };
+</script></head>
+<style>html, body { height: 100%; margin: 0; overflow: hidden; background: #000 } body > div { width: 100%; height: 100% }</style>
+<body><script>
+// Testing aid: ?dpr=1.5 pretends the display is scaled that much.
+const fakeDpr = new URLSearchParams(location.search).get('dpr');
+if (fakeDpr) Object.defineProperty(window, 'devicePixelRatio', { get: () => +fakeDpr });
+const getContext = HTMLCanvasElement.prototype.getContext;
+HTMLCanvasElement.prototype.getContext = function (...args) {
+  // The game draws into offscreen bitmaps and reads their pixels back all the time (cropping every animation
+  // frame it bakes). On a GPU-backed canvas each read stalls; keep these in memory instead.
+  if (args[0] === '2d') args[1] = { willReadFrequently: true, ...args[1] };
+  const c = getContext.apply(this, args);
+  (window.__canvases ||= new Set()).add(new WeakRef(this)); // memory accounting (window.__canvasStats())
+  if (c && typeof WebGL2RenderingContext !== 'undefined' && c instanceof WebGL2RenderingContext && !c.__mips) mipmaps(c);
+  return c;
+};
+window.__long = [];
+try { new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__long.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: 'longtask', buffered: true }); } catch {}
+window.__canvasStats = () => {
+  let n = 0, px = 0; const bySize = {};
+  for (const ref of window.__canvases || []) {
+    const c = ref.deref(); if (!c) { window.__canvases.delete(ref); continue; }
+    n++; const p = c.width * c.height; px += p;
+    const bucket = p > 4e6 ? '>4M' : p > 1e6 ? '1-4M' : p > 2.5e5 ? '250k-1M' : p > 6e4 ? '60-250k' : '<60k';
+    (bySize[bucket] ||= { n: 0, MB: 0 }); bySize[bucket].n++; bySize[bucket].MB += p * 4 / 1048576;
+  }
+  for (const k in bySize) bySize[k].MB = Math.round(bySize[k].MB);
+  return { n, MB: Math.round(px * 4 / 1048576), bySize };
+};
+// Art is stored larger than it is shown. Without mipmaps the GPU samples it sparsely when shrinking, which
+// shimmers while the camera moves and wastes texture bandwidth. Big textures get mipmaps and trilinear filtering.
+function mipmaps(gl) {
+  gl.__mips = true;
+  const withMips = new WeakSet();
+  let bound = null;
+  const bindTexture = gl.bindTexture.bind(gl);
+  gl.bindTexture = (target, tex) => { if (target === gl.TEXTURE_2D) bound = tex; return bindTexture(target, tex); };
+  const texParameteri = gl.texParameteri.bind(gl);
+  const texImage2D = gl.texImage2D.bind(gl);
+  gl.texImage2D = (...a) => {
+    const r = texImage2D(...a);
+    const size = a.length >= 9 ? a[3] * a[4] : (a[5] && (a[5].width * a[5].height)) || 0;
+    if (a[0] === gl.TEXTURE_2D && a[1] === 0 && size >= 256 * 256 && bound) { gl.generateMipmap(gl.TEXTURE_2D); withMips.add(bound); if (gl.getTexParameter(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER) === gl.LINEAR) texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); }
+    return r;
+  };
+  gl.texParameteri = (target, pname, v) => {
+    if (target === gl.TEXTURE_2D && pname === gl.TEXTURE_MIN_FILTER && v === gl.LINEAR && bound && withMips.has(bound)) v = gl.LINEAR_MIPMAP_LINEAR;
+    return texParameteri(target, pname, v);
+  };
+}
+// Dev tool: window.__bench(rounds) walks the character left and right and reports frame times and the cost of
+// the BitmapData calls the game makes.
+window.__bench = async (rounds = 2) => {
+  const st = window.__root.stage;
+  const find = (d) => { if (d.bitmapData) return d; for (let i = 0; i < (d.numChildren || 0); i++) { const r = find(d.getChildAt(i)); if (r) return r; } return null; };
+  const BD = Object.getPrototypeOf(find(st).bitmapData), T = {}, orig = {};
+  for (const n of ['draw', 'getColorBoundsRect', 'copyPixels', 'getPixels']) {
+    orig[n] = BD[n]; let depth = 0;
+    BD[n] = function (...a) { const t = performance.now(); depth++; try { return orig[n].apply(this, a); } finally { depth--; if (!depth) { const e = T[n] || (T[n] = { ms: 0, n: 0 }); e.ms += performance.now() - t; e.n++; } } };
+  }
+  const frames = []; let last = performance.now(), run = true;
+  const loop = () => { const n = performance.now(); frames.push(n - last); last = n; if (run) requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  const tg = document.querySelector('canvas'), sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const key = (k, c, t) => [window, document, tg].forEach((e) => e.dispatchEvent(new KeyboardEvent(t, { key: k, code: 'Key' + k.toUpperCase(), keyCode: c, which: c, bubbles: true })));
+  const t0 = performance.now();
+  for (let i = 0; i < rounds; i++) { key('d', 68, 'keydown'); await sleep(5000); key('d', 68, 'keyup'); key('a', 65, 'keydown'); await sleep(5000); key('a', 65, 'keyup'); }
+  run = false; Object.assign(BD, orig);
+  const sorted = [...frames].sort((x, y) => x - y), q = (p) => +sorted[Math.floor(sorted.length * p)].toFixed(1);
+  const hist = { over34: frames.filter((v) => v > 34).length, over50: frames.filter((v) => v > 50).length, over100: frames.filter((v) => v > 100).length };
+  const calls = {}; for (const [k, e] of Object.entries(T)) calls[k] = { ms: Math.round(e.ms), n: e.n };
+  return { seconds: Math.round((performance.now() - t0) / 1000), frames: frames.length, p50: q(0.5), p95: q(0.95), p99: q(0.99), max: +sorted[sorted.length - 1].toFixed(0), ...hist, calls, heapMB: Math.round((performance.memory || {}).usedJSHeapSize / 1e6) };
+};
+// The game's own fonts, ready before any text is drawn. Extracted from its art with FFDec.
+const fonts = { "Berlin Sans FB Demi": "BerlinSans", "HelveticaRounded LT Std Bd": "HelveticaRounded" };
+Promise.all(Object.entries(fonts).map(([name, file]) => new FontFace(name, `url(/fonts/${file}.ttf)`).load().then((f) => document.fonts.add(f))))
+  .catch((e) => console.error("font failed", e))
+  .then(() => document.body.appendChild(Object.assign(document.createElement("script"), { src: "/dist/bundle.js" })));
+</script></body></html>
