@@ -1,0 +1,23 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol807")]
+   public dynamic class a_Door extends MovieClip
+   {
+      
+      public var a:Array;
+      
+      public function a_Door()
+      {
+         super();
+         addFrameScript(0,this.frame1);
+      }
+      
+      internal function frame1() : *
+      {
+         this.a = [7677440,10040064,6710886,10066329];
+      }
+   }
+}
+

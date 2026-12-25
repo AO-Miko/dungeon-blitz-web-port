@@ -45,7 +45,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  tsx src/server/scripts/patch-dungeonblitz-game-method1947-screen-bitmapdata.ts [--verify] [--swf <path>]",
+        "  ts-node src/server/scripts/patch-dungeonblitz-game-method1947-screen-bitmapdata.ts [--verify] [--swf <path>]",
         "",
         "Patches Game.method_1947 so the fullscreen screen-buffer BitmapData",
         "uses a safe fullscreen backing size instead of unbounded overallScale dimensions.",

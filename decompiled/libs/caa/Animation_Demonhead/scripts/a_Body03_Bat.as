@@ -1,0 +1,23 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol115")]
+   public dynamic class a_Body03_Bat extends MovieClip
+   {
+      
+      public var a:Array;
+      
+      public function a_Body03_Bat()
+      {
+         super();
+         addFrameScript(0,this.frame1);
+      }
+      
+      internal function frame1() : *
+      {
+         this.a = [6706723,3353105,10904419,10878976,15592148,5832704,3026478];
+      }
+   }
+}
+

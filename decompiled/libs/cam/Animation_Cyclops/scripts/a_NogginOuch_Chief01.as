@@ -1,0 +1,23 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol102")]
+   public dynamic class a_NogginOuch_Chief01 extends MovieClip
+   {
+      
+      public var a:Array;
+      
+      public function a_NogginOuch_Chief01()
+      {
+         super();
+         addFrameScript(0,this.frame1);
+      }
+      
+      internal function frame1() : *
+      {
+         this.a = [16777164,13421690,6890014,10027008,13369344,5058874,9198444,12549269,11776768,7697664,10921571,6710886,10040064];
+      }
+   }
+}
+

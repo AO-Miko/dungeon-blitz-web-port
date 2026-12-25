@@ -11,7 +11,7 @@ function startDevServer() {
     require('../scripts/cleanup-dev-instance');
     applyDevServerEnv();
 
-    require('tsx/cjs');
+    require('ts-node/register');
     require('../main.ts');
 }
 

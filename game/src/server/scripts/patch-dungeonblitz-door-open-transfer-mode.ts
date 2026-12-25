@@ -38,7 +38,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
         if (arg === '--help' || arg === '-h') {
             console.log([
                 'Usage:',
-                '  npx tsx src/server/scripts/patch-dungeonblitz-door-open-transfer-mode.ts [--verify] [--swf <path>]',
+                '  npx ts-node src/server/scripts/patch-dungeonblitz-door-open-transfer-mode.ts [--verify] [--swf <path>]',
                 '',
                 'Patches Game.OpenDoor so clicking a denied door does not put the client into transfer mode',
                 'before the server has accepted the transfer with a door target packet.'

@@ -48,7 +48,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  npx tsx src/server/scripts/patch-dungeonblitz-ranged-override-reset.ts [--verify] [--swf <path>]",
+        "  npx ts-node src/server/scripts/patch-dungeonblitz-ranged-override-reset.ts [--verify] [--swf <path>]",
         "",
         "Patches Entity.method_993 so removing a RangedOverride buff",
         "refreshes the entity animation state after restoring the base ranged power.",

@@ -51,7 +51,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  tsx src/server/scripts/patch-dungeonblitz-class72-floattext-bitmapdata-guard.ts [--verify] [--swf <path>]",
+        "  ts-node src/server/scripts/patch-dungeonblitz-class72-floattext-bitmapdata-guard.ts [--verify] [--swf <path>]",
         "",
         "Patches class_72.method_1943 so oversized floating combat text",
         "BitmapData allocations use a safe fallback instead of crashing Flash.",

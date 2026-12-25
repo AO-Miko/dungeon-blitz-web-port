@@ -1,0 +1,23 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol357")]
+   public dynamic class a_LostSoulBody02 extends MovieClip
+   {
+      
+      public var a:Array;
+      
+      public function a_LostSoulBody02()
+      {
+         super();
+         addFrameScript(0,this.frame1);
+      }
+      
+      internal function frame1() : *
+      {
+         this.a = [2501943,5199968,4807324,3555648,1976104,3950663];
+      }
+   }
+}
+

@@ -39,7 +39,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  npx tsx src/server/scripts/patch-dungeonblitz-gear-tooltip-stat-values.ts [--verify] [--swf <path>]",
+        "  npx ts-node src/server/scripts/patch-dungeonblitz-gear-tooltip-stat-values.ts [--verify] [--swf <path>]",
         "",
         "Patches GearType.method_121 so gear tooltips show the same Attack, Expertise,",
         "and Defense values that are applied to character statistics.",

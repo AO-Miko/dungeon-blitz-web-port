@@ -1,0 +1,23 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol542")]
+   public dynamic class a_HRearFoot03 extends MovieClip
+   {
+      
+      public var a:Array;
+      
+      public function a_HRearFoot03()
+      {
+         super();
+         addFrameScript(0,this.frame1);
+      }
+      
+      internal function frame1() : *
+      {
+         this.a = [3026478,4210752,6706498,8416083,10914412];
+      }
+   }
+}
+

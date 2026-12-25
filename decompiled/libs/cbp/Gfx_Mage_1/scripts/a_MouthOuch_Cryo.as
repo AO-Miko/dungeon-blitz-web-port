@@ -1,0 +1,23 @@
+package
+{
+   import flash.display.MovieClip;
+   
+   [Embed(source="/_assets/assets.swf", symbol="symbol1661")]
+   public dynamic class a_MouthOuch_Cryo extends MovieClip
+   {
+      
+      public var a:Array;
+      
+      public function a_MouthOuch_Cryo()
+      {
+         super();
+         addFrameScript(0,this.frame1);
+      }
+      
+      internal function frame1() : *
+      {
+         this.a = [13158,5946,11534336,6291456,12296829,14861463,15786408,10980908,13421568,15985876,11507005];
+      }
+   }
+}
+

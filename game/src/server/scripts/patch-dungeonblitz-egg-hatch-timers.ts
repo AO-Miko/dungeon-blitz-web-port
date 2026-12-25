@@ -39,7 +39,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  tsx src/server/scripts/patch-dungeonblitz-egg-hatch-timers.ts [--verify] [--swf <path>]",
+        "  ts-node src/server/scripts/patch-dungeonblitz-egg-hatch-timers.ts [--verify] [--swf <path>]",
         "",
         "Patches DungeonBlitz.swf egg hatch durations to 3d, 5d, 7d.",
       ].join("\n"));

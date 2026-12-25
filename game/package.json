@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "cd src/server && nodemon --ext ts,js --exec \"node tools/runDevServer.js\"",
     "dev:discord:game": "cd src/server && nodemon --ext ts,js --exec \"node tools/runDevServer.js\"",
-    "dev:discord:bridge": "cd src/server && tsx tools/discordLocalBridge.ts discord-bridge.dev.config.json",
+    "dev:discord:bridge": "cd src/server && ts-node tools/discordLocalBridge.ts discord-bridge.dev.config.json",
     "dev:discord": "concurrently -n game,discord -c green,magenta \"npm:dev:discord:game\" \"npm:dev:discord:bridge\"",
     "dev:sync-debug": "cd src/server && cross-env GAMELOG_SYNC_NOISE=1 nodemon --ext ts,js --exec \"node tools/runDevServer.js\"",
     "dev:dungeon-trace": "cd src/server && cross-env GAMELOG_DUNGEON_TRACE=1 nodemon --ext ts,js --exec \"node tools/runDevServer.js\"",
@@ -24,16 +24,16 @@
   "license": "MIT",
   "type": "commonjs",
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "concurrently": "^10.1.0",
+    "@types/node": "^26.0.0",
     "cross-env": "^10.0.0",
-    "nodemon": "^3.1.14",
-    "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "concurrently": "^9.1.0"
   },
   "dependencies": {
     "@types/express": "^5.0.6",
     "discord-rpc": "^4.0.1",
-    "express": "^5.3.0"
+    "express": "^5.2.1"
   }
 }
