@@ -9,19 +9,23 @@ let boot = Date.now();
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.xml': 'application/xml' };
 
 const server = http.createServer((req, res) => {
-  const url = decodeURIComponent(req.url.split('?')[0]);
+  let url;
+  try { url = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400); return res.end(); } // a bad %-escape must not crash the server
   // The page reports rendering problems here (tile and texture state); they land in diag.log for reading later.
   if (req.method === 'POST' && url === '/__diag') {
+    // Only this page may write to the log, and the log stays small: otherwise any web site could fill the disk.
+    const log = path.join(__dirname, '../diag.log');
+    if (req.headers.origin !== `http://127.0.0.1:${PORT}`) { res.writeHead(403); return res.end(); }
     let body = '';
     req.on('data', (d) => { if (body.length < 200000) body += d; });
-    req.on('end', () => { fs.appendFileSync(path.join(__dirname, '../diag.log'), `${new Date().toISOString()} ${body}\n`); res.writeHead(204); res.end(); });
+    req.on('end', () => { if (fs.existsSync(log) && fs.statSync(log).size > 5e6) fs.renameSync(log, `${log}.old`); fs.appendFileSync(log, `${new Date().toISOString()} ${body}\n`); res.writeHead(204); res.end(); });
     return;
   }
   const started = Date.now();
   // Load timing: when each file was asked for, and how long serving it took.
   const send = (status, body, type = 'application/octet-stream', extra = {}) => {
     res.writeHead(status, { ...extra, 'Content-Type': type, 'Content-Length': Buffer.byteLength(body), ...(type === 'text/html' && { 'Document-Policy': 'js-profiling', 'Cross-Origin-Opener-Policy': 'same-origin', 'Cross-Origin-Embedder-Policy': 'require-corp' }) });
-    res.end(body, () => console.log(`${((started - boot) / 1000).toFixed(1)}s ${status} ${url} served in ${Date.now() - started}ms, ${Math.round(body.length / 1024)} KB`));
+    res.end(body, () => console.log('%ss %s %s served in %dms, %d KB', ((started - boot) / 1000).toFixed(1), status, url, Date.now() - started, Math.round(body.length / 1024)));
     if (url === '/') boot = started;
   };
   try {
@@ -43,8 +47,8 @@ const server = http.createServer((req, res) => {
     if (req.headers['if-none-match'] === etag) { res.writeHead(304, { ETag: etag, 'Cache-Control': 'no-cache' }); return res.end(); }
     return send(200, artJson(file), 'application/json', { ETag: etag, 'Cache-Control': 'no-cache' });
   } catch (e) {
-    console.error(url, e.message);
-    return send(500, e.message);
+    console.error('%s %s', url, e.message);
+    return send(500, 'server error'); // details stay in the console: they can hold local paths
   }
 });
 

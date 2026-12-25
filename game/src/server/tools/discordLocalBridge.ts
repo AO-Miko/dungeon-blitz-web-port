@@ -175,6 +175,14 @@ class LocalDiscordBridge {
 
     constructor(config: BridgeConfig) {
         this.config = config;
+        // A web page can point its own host name at 127.0.0.1 and call us; the Host header gives that away.
+        this.app.use((req, res, next) => {
+            if (!isLoopbackHostname(String(req.headers.host ?? '').replace(/:\d+$/, ''))) {
+                res.status(403).end();
+                return;
+            }
+            next();
+        });
         this.app.use(express.json({ limit: '64kb' }));
         this.app.use((req, res, next) => this.handleCors(req, res, next));
         this.setupRoutes();
@@ -551,7 +559,9 @@ class LocalDiscordBridge {
     }
 
     private normalizeUrl(value: unknown): string {
-        return normalizeHttpUrl(value, { loopbackOnly: true });
+        const url = normalizeHttpUrl(value, { loopbackOnly: true });
+        // URLs sent to us at run time may only name the game server's presence endpoints.
+        return url && new URL(url).pathname.startsWith('/api/presence/') ? url : '';
     }
 
     private async subscribeToDiscordEvents(): Promise<void> {
