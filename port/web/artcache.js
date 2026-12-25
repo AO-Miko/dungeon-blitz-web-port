@@ -12,7 +12,7 @@ function levelCode(file) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'level-'));
   try {
     const { failed } = convert(file, out);
-    if (failed.length) console.error(file, 'not converted:', failed.slice(0, 5));
+    if (failed.length) console.error('%s not converted:', file, failed.slice(0, 5));
     return [...fs.readFileSync(path.join(out, 'index.js'), 'utf8').matchAll(/require\('(.+?)'\)/g)]
       .map(([, name]) => `(function (module) {\n${fs.readFileSync(path.join(out, name + (name.endsWith('.js') ? '' : '.js')), 'utf8')}\nreturn module.exports;\n})({})($);`)
       .join('\n');

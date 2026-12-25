@@ -48,9 +48,11 @@ const BINARY = {
 const BRANCH = { 0x13: '==', 0x14: '!=', 0x15: '<', 0x16: '<=', 0x17: '>', 0x18: '>=', 0x19: '===', 0x1a: '!==' };
 const NOT_BRANCH = { 0x0c: '<', 0x0d: '<=', 0x0e: '>', 0x0f: '>=' };
 
-const lit = (v) => (v === undefined ? 'undefined' : typeof v === 'number' ? (Object.is(v, -0) ? '-0' : `(${v})`) : JSON.stringify(v));
+const UNSAFE = /[<>\u2028\u2029]/g;
+const quote = (v) => JSON.stringify(v).replace(UNSAFE, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
+const lit = (v) => (v === undefined ? 'undefined' : typeof v === 'number' ? (Object.is(v, -0) ? '-0' : `(${v})`) : quote(v));
 const IDENT = /^[A-Za-z_$][\w$]*$/;
-const prop = (obj, name) => (IDENT.test(name) ? `${obj}.${name}` : `${obj}[${JSON.stringify(name)}]`);
+const prop = (obj, name) => (IDENT.test(name) ? `${obj}.${name}` : `${obj}[${quote(name)}]`);
 
 /**
  * ctx: { abc, names(multinameIndex), typeExpr(multinameIndex), method(index, scopeExpr),
@@ -139,7 +141,7 @@ function emitMethod(ctx, methodIndex) {
     };
     const get = (obj, m) => {
       if (m.dynamic) return `$.get(${obj}, ${m.dynamic})`;
-      return ctx.isMethodName(m.name) ? `$.bind(${obj}, ${JSON.stringify(m.name)})` : prop(obj, m.name);
+      return ctx.isMethodName(m.name) ? `$.bind(${obj}, ${quote(m.name)})` : prop(obj, m.name);
     };
     const set = (obj, m, value) => (m.dynamic ? `$.set(${obj}, ${m.dynamic}, ${value});` : `${prop(obj, m.name)} = ${ctx.coerceField(m.name, value)};`);
 
@@ -171,8 +173,8 @@ function emitMethod(ctx, methodIndex) {
       else switch (op) {
         case 0x02: case 0x09: case 0x06: case 0x07: case 0x82: case 0xf0: case 0xf1: case 0xf2: case 0xef: break;
         case 0x03: out.push(`throw ${pop()};`); done = true; break;
-        case 0x04: { const m = member(a); const o = pop(); push(`$.getSuper(${ctx.superExpr}, ${o}, ${m.dynamic || JSON.stringify(m.name)})`); break; }
-        case 0x05: { const v = pop(); const m = member(a); const o = pop(); out.push(`$.setSuper(${ctx.superExpr}, ${o}, ${m.dynamic || JSON.stringify(m.name)}, ${v});`); break; }
+        case 0x04: { const m = member(a); const o = pop(); push(`$.getSuper(${ctx.superExpr}, ${o}, ${m.dynamic || quote(m.name)})`); break; }
+        case 0x05: { const v = pop(); const m = member(a); const o = pop(); out.push(`$.setSuper(${ctx.superExpr}, ${o}, ${m.dynamic || quote(m.name)}, ${v});`); break; }
         case 0x08: out.push(`l${a} = undefined;`); lv[a] = null; break;
         case 0x1c: out.push(`c${sc} = ${pop()};`); sc++; break; // pushwith
         case 0x1d: sc--; break; // popscope
@@ -207,7 +209,7 @@ function emitMethod(ctx, methodIndex) {
         case 0x43: case 0x44: throw new Error('callmethod/callstatic are not used by the Flash compiler');
         case 0x45: case 0x4e: {
           const argv = popN(b); const m = member(a); const o = pop();
-          const call = `$.callSuper(${ctx.superExpr}, ${o}, ${m.dynamic || JSON.stringify(m.name)}, [${argv}])`;
+          const call = `$.callSuper(${ctx.superExpr}, ${o}, ${m.dynamic || quote(m.name)}, [${argv}])`;
           if (op === 0x45) push(call); else out.push(`${call};`);
           break;
         }
@@ -217,7 +219,7 @@ function emitMethod(ctx, methodIndex) {
           if (m.dynamic) call = `$.callMember(${o}, ${m.dynamic}, [${argv}])`;
           else if (m.name === 'hasOwnProperty' && argv.length === 1) call = `$.hasOwn(${o}, ${argv})`; // Flash counts class members
           else if (m.name === 'length' && !argv.length) call = `$.length(${o})`; // XML has length(), arrays a property
-          else if (ctx.isClassName(m.name)) call = `$.callMember(${o}, ${JSON.stringify(m.name)}, [${argv}])`;
+          else if (ctx.isClassName(m.name)) call = `$.callMember(${o}, ${quote(m.name)}, [${argv}])`;
           else call = `${prop(o, m.name)}(${argv})`;
           if (op === 0x4c && !m.dynamic) call = `$.apply(${prop(o, m.name)}, null, [${argv}])`;
           if (op === 0x4f) out.push(`${call};`); else push(call);
@@ -230,17 +232,17 @@ function emitMethod(ctx, methodIndex) {
         case 0x53: { const argv = popN(a); const f = pop(); push(`$.applyType(${f}, [${argv}])`); break; }
         case 0x55: { const kv = popN(2 * a); const pairs = []; for (let i = 0; i < kv.length; i += 2) pairs.push(`[${kv[i]}]: ${kv[i + 1]}`); push(`{ ${pairs.join(', ')} }`); break; }
         case 0x56: { const items = popN(a); push(`[${items}]`); break; }
-        case 0x57: push(`$.activation(${JSON.stringify(ctx.activation(body.traits))})`); break;
-        case 0x58: { pop(); push(`$.lex(${JSON.stringify(ctx.className(a))})`); break; }
-        case 0x5a: push(`$.catchScope(${JSON.stringify(ctx.names(body.exceptions[a].name))})`); break;
+        case 0x57: push(`$.activation(${quote(ctx.activation(body.traits))})`); break;
+        case 0x58: { pop(); push(`$.lex(${quote(ctx.className(a))})`); break; }
+        case 0x5a: push(`$.catchScope(${quote(ctx.names(body.exceptions[a].name))})`); break;
         case 0x5d: case 0x5e: {
           const m = member(a);
-          push(find(`${m.dynamic || JSON.stringify(m.name)}, ${op === 0x5d}${m.dynamic ? '' : ctx.packageArg(a)}`));
+          push(find(`${m.dynamic || quote(m.name)}, ${op === 0x5d}${m.dynamic ? '' : ctx.packageArg(a)}`));
           break;
         }
         case 0x60: {
           const name = ctx.names(a);
-          push(prop(find(`${JSON.stringify(name)}, true${ctx.packageArg(a)}`), name));
+          push(prop(find(`${quote(name)}, true${ctx.packageArg(a)}`), name));
           break;
         }
         case 0x61: case 0x68: { const v = pop(); const m = member(a); const o = pop(); out.push(set(o, m, v)); break; }
@@ -249,7 +251,7 @@ function emitMethod(ctx, methodIndex) {
         case 0x64: push(ctx.globalScope()); break;
         case 0x65: push(`c${a}`); break;
         case 0x66: { const m = member(a); const o = pop(); push(get(o, m)); break; }
-        case 0x6a: { const m = member(a); const o = pop(); push(`$.delete(${o}, ${m.dynamic || JSON.stringify(m.name)})`); break; }
+        case 0x6a: { const m = member(a); const o = pop(); push(`$.delete(${o}, ${m.dynamic || quote(m.name)})`); break; }
         case 0x6c: { const o = pop(); push(`$.getSlot(${o}, ${a})`); break; }
         case 0x6d: { const [o, v] = popN(2); out.push(`$.setSlot(${o}, ${a}, ${v});`); break; }
         case 0x70: unary((x) => `String(${x})`); break;
@@ -337,4 +339,4 @@ function emitMethod(ctx, methodIndex) {
 }
 
 emitMethod.stats = { structured: 0, handlers: 0, irreducible: 0 };
-module.exports = { emitMethod, decode, prop, lit };
+module.exports = { emitMethod, decode, prop, lit, quote };

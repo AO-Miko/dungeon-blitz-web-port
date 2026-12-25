@@ -1,4 +1,5 @@
 import express from 'express';
+import rateLimit from 'express-rate-limit';
 import * as fs from 'fs';
 import type { Server as HttpServer } from 'http';
 import * as path from 'path';
@@ -70,6 +71,8 @@ export class StaticServer {
         // Resolve against the server root so dist and tsx use the same content directory.
         this.contentDir = resolveContentDir(relativeContentPath);
         
+        // Far above what loading the game needs; stops one address from tying the server up.
+        this.app.use(rateLimit({ windowMs: 60_000, limit: 6000, standardHeaders: 'draft-8', legacyHeaders: false }));
         this.setupRoutes();
     }
 
@@ -238,17 +241,26 @@ export class StaticServer {
         );
     }
 
+    // X-Forwarded-For is set by whoever sends the request. Believe it only from a proxy on this machine, and then only
+    // the last entry, which that proxy added.
     private resolveRequesterAddress(req: Request): string {
-        const forwardedFor = req.headers['x-forwarded-for'];
-        if (typeof forwardedFor === 'string' && forwardedFor.trim()) {
-            return forwardedFor.split(',')[0]?.trim() ?? '';
-        }
+        const direct = req.socket.remoteAddress ?? '';
+        const forwarded = String(req.headers['x-forwarded-for'] ?? '').split(',').pop()?.trim();
+        return forwarded && StaticServer.isLoopbackAddress(direct) ? forwarded : direct;
+    }
 
-        if (Array.isArray(forwardedFor) && forwardedFor.length > 0) {
-            return String(forwardedFor[0] ?? '').trim();
-        }
+    private static isLoopbackAddress(address: string): boolean {
+        return address === '::1' || address.replace(/^::ffff:/, '').startsWith('127.');
+    }
 
-        return req.socket.remoteAddress ?? '';
+    // Naming someone else's account is only for the person at this machine. Everyone else gets the account they play on.
+    private resolveLinkEmail(req: Request): string {
+        const named = String(req.query.email ?? '').trim();
+        const own = this.resolveRequesterAccountEmail(req);
+        if (named && StaticServer.isLoopbackAddress(this.resolveRequesterAddress(req))) {
+            return named;
+        }
+        return own;
     }
 
     private setupRoutes(): void {
@@ -409,7 +421,7 @@ export class StaticServer {
         });
 
         this.app.get('/discord/link', async (req, res) => {
-            const requestedEmail = String(req.query.email ?? '').trim() || this.resolveRequesterAccountEmail(req);
+            const requestedEmail = this.resolveLinkEmail(req);
             const result = await this.discordAccountLinks.createAuthorizeUrl(requestedEmail);
             if (result.ok && result.reason === 'already-linked' && result.link) {
                 const discordName = result.link.discordGlobalName || result.link.discordUsername || result.link.discordUserId;
@@ -428,7 +440,7 @@ export class StaticServer {
         });
 
         this.app.get('/api/discord/link/start', async (req, res) => {
-            const requestedEmail = String(req.query.email ?? '').trim() || this.resolveRequesterAccountEmail(req);
+            const requestedEmail = this.resolveLinkEmail(req);
             const result = await this.discordAccountLinks.createAuthorizeUrl(requestedEmail);
             const statusCode = result.ok ? 200 : result.reason === 'not-configured' ? 503 : 400;
 
