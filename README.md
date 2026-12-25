@@ -36,7 +36,8 @@ Open http://127.0.0.1:8124/. The two game fonts are not included; without them t
 
 ## Contributing
 
-Start with [Architecture](docs/ARCHITECTURE.md) and [Adding a feature](docs/ADDING_FEATURES.md).
+Start with [Architecture](docs/ARCHITECTURE.md), [Adding a feature](docs/ADDING_FEATURES.md), the
+[client code map](docs/CLIENT_CODE_MAP.md) and the [tools](tools/README.md).
 To copy changes into another local copy, see [Importing](docs/IMPORTING.md). See [CONTRIBUTING.md](CONTRIBUTING.md). Every change goes through a pull request, automated checks and maintainer review.
 
 ## Credits
