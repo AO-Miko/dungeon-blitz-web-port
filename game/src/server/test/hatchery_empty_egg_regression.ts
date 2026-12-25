@@ -76,7 +76,7 @@ function decodeHatcheryPacket(payload: Buffer): { slotCount: number; eggs: numbe
 }
 
 async function testZeroPaddedEggsDoNotBlockDailyHatcherySeed(): Promise<void> {
-    const futureReset = Math.floor(Date.now() / 1000) + 3600;
+    const futureReset = Math.floor(Date.now() / 1000) + 60;
     const client = createFakeClient({
         name: 'EggTutorial',
         OwnedEggsID: [0, 0, 0, 0, 0, 0, 0, 0],
