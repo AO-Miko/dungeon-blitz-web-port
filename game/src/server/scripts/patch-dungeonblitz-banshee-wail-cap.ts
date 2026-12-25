@@ -41,7 +41,7 @@ function parseArgs(argv: string[]): { swfPath: string; verify: boolean } {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  ts-node src/server/scripts/patch-dungeonblitz-banshee-wail-cap.ts [--verify] [--swf <path>]",
+        "  tsx src/server/scripts/patch-dungeonblitz-banshee-wail-cap.ts [--verify] [--swf <path>]",
         "",
         "Patches DungeonBlitz.swf CombatState so Wail of the Banshee rank 10",
         "caps unique-condition bonus damage at 500% instead of 300%.",

@@ -53,7 +53,7 @@ function parseArgs(argv: string[]): Args {
     if (arg === "--help" || arg === "-h") {
       console.log([
         "Usage:",
-        "  ts-node src/server/scripts/patch-dungeonblitz-linkupdater-regen-floaters.ts [--verify] [--swf <path>] [--output <path>]",
+        "  tsx src/server/scripts/patch-dungeonblitz-linkupdater-regen-floaters.ts [--verify] [--swf <path>] [--output <path>]",
         "",
         "Makes LinkUpdater.method_1813 pass false to method_3000 so PKTTYPE_CHAR_REGEN displays green heal floaters.",
       ].join("\n"));

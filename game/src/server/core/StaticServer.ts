@@ -67,7 +67,7 @@ export class StaticServer {
         this.selectedSwfCache = null;
         this.discordAccountLinks = new DiscordAccountLinkService();
         
-        // Resolve against the server root so dist and ts-node use the same content directory.
+        // Resolve against the server root so dist and tsx use the same content directory.
         this.contentDir = resolveContentDir(relativeContentPath);
         
         this.setupRoutes();

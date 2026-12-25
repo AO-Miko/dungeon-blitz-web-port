@@ -11,7 +11,7 @@
 cd game/src/server
 npm ci
 npx tsc --noEmit -p tsconfig.json
-for f in test/*.ts; do node -r ts-node/register/transpile-only "$f" || break; done
+for f in test/*.ts; do node -r tsx/cjs "$f" || break; done
 ```
 
 `test/skill_rank_curves_regression.ts` and the tests in `port/` need the game client files, so GitHub cannot run them.

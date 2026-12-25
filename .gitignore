@@ -19,3 +19,7 @@ game/src/server/data/saves/
 .discord-social-channel-link.json
 discord_account_links.json
 *.log
+
+# Downloaded tools
+tools/ffdec/
+tools/java/
